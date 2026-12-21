@@ -1,0 +1,339 @@
+
+<main>
+
+  <!-- ACCUEIL -->
+  <section class="jusita-slider" id="accueil">
+
+    <div class="slider-navbar">
+
+    <a href="#accueil" class="slider-logo">
+  <img
+    src="/image/logo-jusita-transparent.png"
+    alt="JUSITA - Goût de la nature">
+</a>
+
+      <nav class="nav-links">
+        <a href="#accueil">Accueil</a>
+        <a href="#apropos">À propos</a>
+        <a href="#produits">Produits</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <a href="#produits" class="slider-nav-button">
+        Notre boutique ↗
+      </a>
+
+    </div>
+
+    <!-- BANNIÈRES -->
+    @for (banner of banners; track banner.name; let i = $index) {
+
+      <div class="slider-banner" [class.active]="activeBanner() === i">
+
+        <div
+          class="slider-background"
+          [style.background-image]="'linear-gradient(90deg, rgba(35,10,20,.85), rgba(35,10,20,.15)), url(' + banner.image + ')'">
+        </div>
+
+        <div class="slider-content">
+
+          <span class="slider-eyebrow">
+            {{ banner.subtitle }}
+          </span>
+
+          <h1>{{ banner.name }}</h1>
+
+          <p>{{ banner.description }}</p>
+
+          <div class="promo-price">
+            <span class="promo-label">OFFRE GOURMANDE</span>
+
+            <div class="promo-amount">
+              <span class="promo-number">
+                {{ banner.price.split(' ')[0] }}
+              </span>
+              <span class="promo-currency">DT</span>
+            </div>
+          </div>
+
+          <a
+            [href]="orderLink(banner.name, banner.price)"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="slider-order">
+            Commander {{ banner.name }} ↗
+          </a>
+
+        </div>
+
+        <div class="slider-product-number">
+          0{{ i + 1 }} <span>/ 05</span>
+        </div>
+
+      </div>
+    }
+
+    <!-- COMMANDES DU SLIDER -->
+    <div class="slider-controls">
+
+      <button type="button" (click)="previousBanner()">←</button>
+
+      <div class="slider-dots">
+        @for (banner of banners; track banner.name; let i = $index) {
+          <button
+            type="button"
+            [class.active]="activeBanner() === i"
+            (click)="selectBanner(i)"
+            [attr.aria-label]="'Afficher ' + banner.name">
+          </button>
+        }
+      </div>
+
+      <button type="button" (click)="nextBanner()">→</button>
+
+    </div>
+
+    <div class="slider-bottom-text">
+      JUSITA — GOÛT DE LA NATURE
+    </div>
+
+  </section>
+
+
+  <!-- PRÉSENTATION -->
+  <section class="intro section" id="apropos">
+
+    <div class="container intro-grid">
+
+      <div class="intro-image">
+        <img
+          src="/image/orange.png"
+          alt="Boisson fruitée JUSITA">
+        <div class="image-label">
+          JUSITA<br>
+          Goût de la nature
+        </div>
+      </div>
+
+      <div class="intro-content">
+
+        <span class="eyebrow green">
+          BIENVENUE CHEZ JUSITA
+        </span>
+
+        <h2>
+          Un univers de fraîcheur et de
+          <span>saveurs.</span>
+        </h2>
+
+        <p>
+          Des fruits, des couleurs et des associations gourmandes :
+          découvrez notre univers de boissons fruitées et tropicales.
+          Une expérience savoureuse pour chaque moment.
+        </p>
+
+        <a href="#produits" class="text-link">
+          Découvrir nos saveurs →
+        </a>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- CATALOGUE -->
+  <section class="categories section" id="produits">
+
+    <div class="container">
+
+      <div class="section-heading">
+
+        <span class="eyebrow green">L'UNIVERS JUSITA</span>
+
+        <h2>
+          Découvrez toutes nos
+          <span>saveurs</span>
+        </h2>
+
+        <p>
+          Des créations fruitées, gourmandes et rafraîchissantes.
+        </p>
+
+      </div>
+
+      @for (category of categories; track category.number) {
+
+        <div class="product-category">
+
+          <div class="product-category-title">
+
+            <span>{{ category.number }}</span>
+
+            <div>
+              <h3>{{ category.title }}</h3>
+              <p>{{ category.description }}</p>
+            </div>
+
+          </div>
+
+          <div class="product-grid">
+
+            @for (product of category.products; track product.name) {
+
+              <article class="product-card">
+
+                <div class="product-image">
+
+                  @if (product.image) {
+                    <img
+                      [src]="product.image"
+                      [alt]="product.name"
+                      loading="lazy">
+                  } @else {
+                    <div class="image-placeholder">
+                      <span>JUSITA</span>
+                      <strong>{{ product.name }}</strong>
+                      <small>Affiche bientôt disponible</small>
+                    </div>
+                  }
+
+                  <span class="product-tag">
+                    {{ product.tag }}
+                  </span>
+
+                </div>
+
+                <div class="product-info">
+
+                  <span class="product-number">
+                    {{ category.collection }}
+                  </span>
+
+                  <h3>{{ product.name }}</h3>
+
+                  <p>{{ product.description }}</p>
+
+                  <div class="product-bottom">
+
+                    <strong>{{ product.price }}</strong>
+
+                    <a
+                      [href]="orderLink(product.name, product.price)"
+                      target="_blank"
+                      rel="noopener noreferrer">
+                      Commander ↗
+                    </a>
+
+                  </div>
+
+                </div>
+
+              </article>
+
+            }
+
+          </div>
+
+        </div>
+
+      }
+
+      <p class="menu-note">
+        Tous les prix sont indiqués en dinars tunisiens (DT).
+      </p>
+
+    </div>
+
+  </section>
+
+
+  <!-- LIVRAISON -->
+  <section class="delivery section" id="livraison">
+
+    <div class="container delivery-content">
+
+      <div>
+
+        <span class="eyebrow">JUSITA CHEZ VOUS</span>
+
+        <h2>
+          Votre fraîcheur,<br>
+          <span>à votre porte !</span>
+        </h2>
+
+        <p>
+          Retrouvez les produits JUSITA et contactez-nous
+          pour organiser votre commande et votre livraison.
+        </p>
+
+        <a
+          [href]="orderLink('Commande et livraison', 'À confirmer')"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-orange">
+          Commander maintenant →
+        </a>
+
+      </div>
+
+      <div class="delivery-icon">🍹</div>
+
+    </div>
+
+  </section>
+
+
+  <!-- CONTACT -->
+  <section class="contact section" id="contact">
+
+    <div class="container contact-box">
+
+      <span class="eyebrow green">RESTONS EN CONTACT</span>
+
+      <h2>
+        Envie de goûter à
+        <span>JUSITA ?</span>
+      </h2>
+
+      <p>
+        Contactez-nous pour vos commandes, vos événements
+        et vos demandes de renseignements.
+      </p>
+
+      <a
+        class="btn btn-green"
+        href="https://www.instagram.com/jusitatunisie/"
+        target="_blank"
+        rel="noopener noreferrer">
+        Nous contacter sur Instagram ↗
+      </a>
+
+      <p class="contact-phone">
+        Commandes et devis : 29 197 725
+      </p>
+
+    </div>
+
+  </section>
+
+</main>
+
+
+<!-- FOOTER -->
+<footer class="footer">
+
+  <div class="container footer-content">
+
+    <a href="#accueil" class="brand">
+      <img src="/image/logo-jusita.png" alt="Logo JUSITA">
+    </a>
+
+    <p>JUSITA – Goût de la nature</p>
+
+    <p>© 2026 JUSITA. Tous droits réservés.</p>
+
+  </div>
+
+</footer>
