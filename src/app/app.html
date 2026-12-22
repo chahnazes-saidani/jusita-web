@@ -1,16 +1,16 @@
 
 <main>
 
-  <!-- ACCUEIL -->
+  <!-- ACCUEIL ET SLIDER -->
   <section class="jusita-slider" id="accueil">
 
     <div class="slider-navbar">
 
-    <a href="#accueil" class="slider-logo">
-  <img
-    src="/image/logo-jusita-transparent.png"
-    alt="JUSITA - Goût de la nature">
-</a>
+      <a href="#accueil" class="slider-logo">
+        <img
+          src="/image/logo-jusita-transparent.png"
+          alt="JUSITA - Goût de la nature">
+      </a>
 
       <nav class="nav-links">
         <a href="#accueil">Accueil</a>
@@ -28,13 +28,31 @@
     <!-- BANNIÈRES -->
     @for (banner of banners; track banner.name; let i = $index) {
 
-      <div class="slider-banner" [class.active]="activeBanner() === i">
+      <div
+        class="slider-banner"
+        [class.active]="activeBanner() === i">
 
-        <div
-          class="slider-background"
-          [style.background-image]="'linear-gradient(90deg, rgba(35,10,20,.85), rgba(35,10,20,.15)), url(' + banner.image + ')'">
+        <!-- IMAGE DE LA BANNIÈRE -->
+        <div class="slider-background">
+
+          <img
+            [src]="banner.image"
+            [alt]="banner.name"
+            class="slider-banner-image"
+            [style.position]="'absolute'"
+            [style.right]="'0'"
+            [style.top]="'0'"
+            [style.width]="'60%'"
+            [style.height]="'100%'"
+            [style.object-fit]="'contain'"
+            [style.object-position]="'center'"
+            [style.z-index]="1">
+
+          <div class="slider-image-overlay"></div>
+
         </div>
 
+        <!-- TEXTE -->
         <div class="slider-content">
 
           <span class="slider-eyebrow">
@@ -46,14 +64,23 @@
           <p>{{ banner.description }}</p>
 
           <div class="promo-price">
-            <span class="promo-label">OFFRE GOURMANDE</span>
+
+            <span class="promo-label">
+              OFFRE GOURMANDE
+            </span>
 
             <div class="promo-amount">
+
               <span class="promo-number">
                 {{ banner.price.split(' ')[0] }}
               </span>
-              <span class="promo-currency">DT</span>
+
+              <span class="promo-currency">
+                DT
+              </span>
+
             </div>
+
           </div>
 
           <a
@@ -61,35 +88,59 @@
             target="_blank"
             rel="noopener noreferrer"
             class="slider-order">
+
             Commander {{ banner.name }} ↗
+
           </a>
 
         </div>
 
+        <!-- NUMÉRO DE BANNIÈRE -->
         <div class="slider-product-number">
-          0{{ i + 1 }} <span>/ 05</span>
+
+          {{ (i + 1).toString().padStart(2, '0') }}
+
+          <span>
+            / {{ banners.length.toString().padStart(2, '0') }}
+          </span>
+
         </div>
 
       </div>
+
     }
 
     <!-- COMMANDES DU SLIDER -->
     <div class="slider-controls">
 
-      <button type="button" (click)="previousBanner()">←</button>
+      <button
+        type="button"
+        (click)="previousBanner()"
+        aria-label="Bannière précédente">
+        ←
+      </button>
 
       <div class="slider-dots">
+
         @for (banner of banners; track banner.name; let i = $index) {
+
           <button
             type="button"
             [class.active]="activeBanner() === i"
             (click)="selectBanner(i)"
             [attr.aria-label]="'Afficher ' + banner.name">
           </button>
+
         }
+
       </div>
 
-      <button type="button" (click)="nextBanner()">→</button>
+      <button
+        type="button"
+        (click)="nextBanner()"
+        aria-label="Bannière suivante">
+        →
+      </button>
 
     </div>
 
@@ -106,13 +157,16 @@
     <div class="container intro-grid">
 
       <div class="intro-image">
+
         <img
           src="/image/orange.png"
           alt="Boisson fruitée JUSITA">
+
         <div class="image-label">
           JUSITA<br>
           Goût de la nature
         </div>
+
       </div>
 
       <div class="intro-content">
@@ -150,7 +204,9 @@
 
       <div class="section-heading">
 
-        <span class="eyebrow green">L'UNIVERS JUSITA</span>
+        <span class="eyebrow green">
+          L'UNIVERS JUSITA
+        </span>
 
         <h2>
           Découvrez toutes nos
@@ -187,16 +243,22 @@
                 <div class="product-image">
 
                   @if (product.image) {
+
                     <img
                       [src]="product.image"
                       [alt]="product.name"
                       loading="lazy">
+
                   } @else {
+
                     <div class="image-placeholder">
+
                       <span>JUSITA</span>
                       <strong>{{ product.name }}</strong>
                       <small>Affiche bientôt disponible</small>
+
                     </div>
+
                   }
 
                   <span class="product-tag">
@@ -223,7 +285,9 @@
                       [href]="orderLink(product.name, product.price)"
                       target="_blank"
                       rel="noopener noreferrer">
+
                       Commander ↗
+
                     </a>
 
                   </div>
@@ -256,7 +320,9 @@
 
       <div>
 
-        <span class="eyebrow">JUSITA CHEZ VOUS</span>
+        <span class="eyebrow">
+          JUSITA CHEZ VOUS
+        </span>
 
         <h2>
           Votre fraîcheur,<br>
@@ -273,12 +339,16 @@
           target="_blank"
           rel="noopener noreferrer"
           class="btn btn-orange">
+
           Commander maintenant →
+
         </a>
 
       </div>
 
-      <div class="delivery-icon">🍹</div>
+      <div class="delivery-icon">
+        🍹
+      </div>
 
     </div>
 
@@ -290,7 +360,9 @@
 
     <div class="container contact-box">
 
-      <span class="eyebrow green">RESTONS EN CONTACT</span>
+      <span class="eyebrow green">
+        RESTONS EN CONTACT
+      </span>
 
       <h2>
         Envie de goûter à
@@ -307,7 +379,9 @@
         href="https://www.instagram.com/jusitatunisie/"
         target="_blank"
         rel="noopener noreferrer">
+
         Nous contacter sur Instagram ↗
+
       </a>
 
       <p class="contact-phone">
@@ -327,12 +401,20 @@
   <div class="container footer-content">
 
     <a href="#accueil" class="brand">
-      <img src="/image/logo-jusita.png" alt="Logo JUSITA">
+
+      <img
+        src="/image/logo-jusita.png"
+        alt="Logo JUSITA">
+
     </a>
 
-    <p>JUSITA – Goût de la nature</p>
+    <p>
+      JUSITA – Goût de la nature
+    </p>
 
-    <p>© 2026 JUSITA. Tous droits réservés.</p>
+    <p>
+      © 2026 JUSITA. Tous droits réservés.
+    </p>
 
   </div>
 

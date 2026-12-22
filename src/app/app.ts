@@ -40,6 +40,7 @@ export class App implements OnInit, OnDestroy {
   protected activeBanner = signal(0);
 
   
+
 protected banners = [
   {
     name: 'Pack Réveillon',
@@ -49,10 +50,17 @@ protected banners = [
     image: '/image/pack-reveillon-25dt.png'
   },
   {
+    name: 'Pack Réveillon Premium',
+    subtitle: '5 SAVEURS POUR VOS FÊTES',
+    description: 'Fraise, Citron, Pêche Banane, Exotique et Tutti Fruiti.',
+    price: '35 DT',
+    image: '/image/pack-reveillon-35dt.png'
+  },
+  {
     name: 'Citron',
     subtitle: 'LA FRAÎCHEUR À CHAQUE GORGÉE',
     description: 'Un jus citronné, frais et plein de vitalité.',
-    price: '3,5 DT',
+    price: '3,500 DT',
     image: '/image/citron.png'
   },
   {
@@ -84,6 +92,7 @@ protected banners = [
     image: '/image/lavieenrose.png'
   }
 ];
+
 
 
   protected categories: Category[] = [

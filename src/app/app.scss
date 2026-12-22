@@ -89,8 +89,6 @@ button {
   backdrop-filter: blur(18px);
 }
 
-/* LOGO GRAND, SANS FOND */
-
 .slider-logo {
   display: flex;
   align-items: center;
@@ -99,24 +97,14 @@ button {
   width: 210px;
   height: 95px;
   background: transparent;
-  border: none;
 }
 
 .slider-logo img {
-  display: block;
   width: 100%;
   height: 100%;
   object-fit: contain;
   background: transparent;
-  filter: none;
-  transition: transform .3s ease;
 }
-
-.slider-logo:hover img {
-  transform: scale(1.08);
-}
-
-/* LIENS MENU */
 
 .nav-links {
   display: flex;
@@ -146,13 +134,6 @@ button {
   color: var(--wine);
   font-size: 13px;
   font-weight: 800;
-  transition: .3s ease;
-}
-
-.slider-nav-button:hover {
-  background: var(--orange);
-  color: var(--white);
-  transform: translateY(-3px);
 }
 
 /* =========================================
@@ -166,50 +147,72 @@ button {
   align-items: center;
   opacity: 0;
   visibility: hidden;
+  pointer-events: none;
   transition: opacity .8s ease, visibility .8s ease;
 }
 
 .slider-banner.active {
   opacity: 1;
   visibility: visible;
+  pointer-events: auto;
   z-index: 2;
 }
+
+/* IMAGE À DROITE */
 
 .slider-background {
   position: absolute;
   inset: 0;
-  background-position: center;
-  background-size: cover;
-  background-repeat: no-repeat;
-  transform: scale(1.04);
-  transition: transform 7s ease;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 75% 50%, #8a2946, #3e091b 75%);
 }
 
-.slider-banner.active .slider-background {
-  transform: scale(1);
-}
-
-/* VOILE POUR LE CONTRASTE DU TEXTE */
-
-.slider-banner::after {
-  content: "";
+.slider-banner-image {
   position: absolute;
-  inset: 0;
+  z-index: 0;
+  top: 145px;
+  right: 4%;
+  width: 55%;
+  height: calc(100% - 190px);
+  object-fit: contain;
+  object-position: center;
+  filter: drop-shadow(0 20px 35px rgba(0,0,0,.25));
+  animation: bannerImageEnter 1s ease both;
+}
+
+@keyframes bannerImageEnter {
+  from {
+    opacity: 0;
+    transform: translateX(35px) scale(.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+.slider-image-overlay {
+  position: absolute;
   z-index: 1;
+  inset: 0;
+  pointer-events: none;
   background: linear-gradient(
     90deg,
-    rgba(48,5,22,.78) 0%,
-    rgba(48,5,22,.38) 55%,
-    rgba(48,5,22,.12) 100%
+    rgba(48,5,22,.96) 0%,
+    rgba(48,5,22,.72) 35%,
+    rgba(48,5,22,.12) 75%,
+    rgba(48,5,22,.05) 100%
   );
-  pointer-events: none;
 }
+
+/* TEXTE À GAUCHE */
 
 .slider-content {
   position: relative;
   z-index: 3;
-  width: min(650px, 85%);
-  margin-left: 10%;
+  width: 48%;
+  margin-left: 8%;
   padding-top: 100px;
   animation: jusitaEnter 1s ease both;
 }
@@ -217,9 +220,8 @@ button {
 @keyframes jusitaEnter {
   from {
     opacity: 0;
-    transform: translateY(35px);
+    transform: translateY(30px);
   }
-
   to {
     opacity: 1;
     transform: translateY(0);
@@ -232,36 +234,34 @@ button {
   color: var(--orange-light);
   font-size: 13px;
   font-weight: 800;
-  letter-spacing: 4px;
+  letter-spacing: 3px;
 }
 
 .slider-content h1 {
   margin: 0 0 20px;
   color: var(--white);
   font-family: Georgia, serif;
-  font-size: clamp(55px, 8vw, 100px);
+  font-size: clamp(48px, 6vw, 82px);
   font-weight: 800;
-  line-height: .98;
+  line-height: 1.05;
 }
 
 .slider-content p {
   max-width: 480px;
   margin: 0;
   color: rgba(255,255,255,.9);
-  font-size: 18px;
+  font-size: 17px;
   line-height: 1.8;
 }
 
-/* =========================================
-   BADGE PRIX
-========================================= */
+/* PRIX */
 
 .promo-price {
   display: inline-flex;
   flex-direction: column;
   align-items: flex-start;
-  margin: 30px 0;
-  padding: 15px 27px 19px;
+  margin: 25px 0;
+  padding: 13px 25px 16px;
   border: 2px solid rgba(255,255,255,.3);
   border-radius: 18px;
   background: linear-gradient(
@@ -271,17 +271,12 @@ button {
   );
   box-shadow: 0 15px 35px rgba(244,122,33,.3);
   transform: rotate(-2deg);
-  transition: transform .3s ease;
-}
-
-.promo-price:hover {
-  transform: rotate(0) scale(1.05);
 }
 
 .promo-label {
   margin-bottom: 5px;
   color: var(--wine-dark);
-  font-size: 11px;
+  font-size: 10px;
   font-weight: 900;
   letter-spacing: 2px;
 }
@@ -296,22 +291,21 @@ button {
 
 .promo-number {
   font-family: Georgia, serif;
-  font-size: clamp(48px, 6vw, 75px);
+  font-size: 65px;
   font-weight: 900;
   line-height: 1;
 }
 
 .promo-currency {
-  font-size: 25px;
+  font-size: 23px;
   font-weight: 900;
 }
 
-/* BOUTON COMMANDER */
+/* BOUTON */
 
 .slider-order {
   display: table;
-  padding: 17px 30px;
-  border: 1px solid rgba(255,255,255,.4);
+  padding: 16px 28px;
   border-radius: 40px;
   background: var(--white);
   color: var(--wine);
@@ -323,10 +317,10 @@ button {
 .slider-order:hover {
   background: var(--orange);
   color: var(--white);
-  transform: translateY(-4px);
+  transform: translateY(-3px);
 }
 
-/* NUMÉRO DU PRODUIT */
+/* NUMÉRO */
 
 .slider-product-number {
   position: absolute;
@@ -335,23 +329,23 @@ button {
   bottom: 110px;
   color: var(--white);
   font-family: Georgia, serif;
-  font-size: 55px;
+  font-size: 48px;
   font-weight: 800;
 }
 
 .slider-product-number span {
-  color: rgba(255,255,255,.55);
+  color: rgba(255,255,255,.65);
   font-family: Arial, sans-serif;
   font-size: 18px;
 }
 
-/* COMMANDES SLIDER */
+/* NAVIGATION SLIDER */
 
 .slider-controls {
   position: absolute;
   z-index: 10;
   right: 7%;
-  bottom: 45px;
+  bottom: 40px;
   display: flex;
   align-items: center;
   gap: 20px;
@@ -444,7 +438,6 @@ button {
   bottom: 25px;
   left: 25px;
   padding: 17px 25px;
-  border: 1px solid rgba(255,255,255,.4);
   border-radius: 14px;
   background: rgba(75,0,25,.8);
   color: var(--white);
@@ -493,11 +486,6 @@ button {
 .text-link {
   color: var(--wine);
   font-weight: 800;
-  transition: .3s ease;
-}
-
-.text-link:hover {
-  color: var(--orange);
 }
 
 /* =========================================
@@ -581,8 +569,6 @@ button {
   box-shadow: 0 18px 40px rgba(62,9,27,.13);
 }
 
-/* AFFICHES PRODUITS */
-
 .product-image {
   position: relative;
   width: 100%;
@@ -614,10 +600,7 @@ button {
   color: var(--white);
   font-size: 11px;
   font-weight: 800;
-  letter-spacing: .5px;
 }
-
-/* EMPLACEMENT AFFICHE NON DISPONIBLE */
 
 .image-placeholder {
   display: flex;
@@ -650,8 +633,6 @@ button {
   color: var(--muted);
   font-size: 12px;
 }
-
-/* INFORMATIONS PRODUIT */
 
 .product-info {
   padding: 25px;
@@ -701,12 +682,6 @@ button {
   color: var(--white);
   font-size: 12px;
   font-weight: 700;
-  transition: .3s ease;
-}
-
-.product-bottom a:hover {
-  background: var(--orange);
-  transform: translateY(-2px);
 }
 
 .menu-note {
@@ -722,11 +697,7 @@ button {
 
 .delivery {
   overflow: hidden;
-  background: linear-gradient(
-    120deg,
-    var(--wine-dark),
-    var(--wine)
-  );
+  background: linear-gradient(120deg, var(--wine-dark), var(--wine));
   color: var(--white);
 }
 
@@ -885,8 +856,8 @@ button {
   }
 
   .slider-logo {
-    width: 160px;
-    height: 80px;
+    width: 150px;
+    height: 75px;
   }
 
   .nav-links {
@@ -895,6 +866,16 @@ button {
 
   .nav-links a {
     font-size: 12px;
+  }
+
+  .slider-content {
+    width: 50%;
+    margin-left: 5%;
+  }
+
+  .slider-banner-image {
+    right: 2%;
+    width: 55%;
   }
 
   .intro-grid {
@@ -923,26 +904,26 @@ button {
   }
 
   .jusita-slider {
-    min-height: 720px;
-    height: 90vh;
+    min-height: 760px;
+    height: 95vh;
   }
 
   .slider-navbar {
     top: 12px;
-    left: 4%;
-    right: 4%;
-    min-height: 75px;
-    padding: 8px 14px;
+    left: 3%;
+    right: 3%;
+    min-height: 70px;
+    padding: 8px 12px;
     gap: 8px;
   }
 
   .slider-logo {
-    width: 110px;
-    height: 60px;
+    width: 90px;
+    height: 55px;
   }
 
   .nav-links {
-    gap: 10px;
+    gap: 9px;
   }
 
   .nav-links a {
@@ -953,66 +934,92 @@ button {
     display: none;
   }
 
+  .slider-background {
+    background: linear-gradient(180deg, #3e091b, #65152d);
+  }
+
+  .slider-banner-image {
+    top: 115px;
+    right: 5%;
+    width: 90%;
+    height: 42%;
+    object-fit: contain;
+  }
+
+  .slider-image-overlay {
+    background: linear-gradient(
+      180deg,
+      rgba(48,5,22,.05) 0%,
+      rgba(48,5,22,.05) 35%,
+      rgba(48,5,22,.9) 55%,
+      rgba(48,5,22,.98) 100%
+    );
+  }
+
   .slider-content {
     width: 88%;
     margin-left: 6%;
-    padding-top: 75px;
+    margin-top: 240px;
+    padding-top: 0;
   }
 
   .slider-eyebrow {
-    font-size: 10px;
+    margin-bottom: 12px;
+    font-size: 9px;
     letter-spacing: 2px;
   }
 
   .slider-content h1 {
-    font-size: 53px;
+    margin-bottom: 12px;
+    font-size: clamp(37px, 10vw, 50px);
   }
 
   .slider-content p {
-    font-size: 15px;
+    font-size: 14px;
+    line-height: 1.5;
   }
 
   .promo-price {
-    margin: 23px 0;
-    padding: 12px 20px 15px;
+    margin: 16px 0;
+    padding: 10px 18px 12px;
   }
 
   .promo-number {
-    font-size: 52px;
+    font-size: 43px;
   }
 
   .promo-currency {
-    font-size: 20px;
+    font-size: 18px;
   }
 
   .slider-order {
-    padding: 14px 22px;
-    font-size: 12px;
+    padding: 12px 20px;
+    font-size: 11px;
   }
 
   .slider-product-number {
     right: 6%;
-    bottom: 95px;
-    font-size: 35px;
+    bottom: 80px;
+    font-size: 30px;
   }
 
   .slider-controls {
     right: 5%;
-    bottom: 30px;
-    gap: 12px;
+    bottom: 22px;
+    gap: 10px;
   }
 
   .slider-controls > button {
-    width: 38px;
-    height: 38px;
-    font-size: 18px;
+    width: 35px;
+    height: 35px;
+    font-size: 17px;
   }
 
   .slider-bottom-text {
-    bottom: 42px;
+    bottom: 35px;
     left: 5%;
-    font-size: 8px;
-    letter-spacing: 2px;
+    font-size: 7px;
+    letter-spacing: 1px;
   }
 
   .intro-grid {
@@ -1060,7 +1067,3 @@ button {
     text-align: center;
   }
 }
-
-/* =========================================
-   FIN JUSITA
-========================================= */
