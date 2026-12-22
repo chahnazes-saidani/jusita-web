@@ -274,7 +274,7 @@ export class App implements OnInit, OnDestroy {
     const message =
       `Bonjour JUSITA ! Je souhaite commander : ${productName}. Prix : ${price}. Merci !`;
 
-    return `https://wa.me/21629197725?text=${encodeURIComponent(message)}`;
+ return `https://wa.me/21624010202?text=${encodeURIComponent(message)}`;
   }
 
   ngOnInit(): void {
