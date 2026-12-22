@@ -44,7 +44,7 @@ export class App implements OnInit, OnDestroy {
       name: 'Citron',
       subtitle: 'LA FRAÎCHEUR À CHAQUE GORGÉE',
       description: 'Un jus citronné, frais et plein de vitalité.',
-      price: '3,500 DT',
+      price: '3,5 DT',
       image: '/image/citron.png'
     },
     {
