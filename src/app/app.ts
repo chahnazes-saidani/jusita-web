@@ -44,35 +44,35 @@ export class App implements OnInit, OnDestroy {
       name: 'Citron',
       subtitle: 'LA FRAÎCHEUR À CHAQUE GORGÉE',
       description: 'Un jus citronné, frais et plein de vitalité.',
-      price: '4,5 DT',
+      price: '3,500 DT',
       image: '/image/citron.png'
     },
     {
       name: 'Fraise',
       subtitle: 'UNE EXPLOSION DE SAVEURS',
       description: 'La douceur et la gourmandise de la fraise.',
-      price: '8 DT',
+      price: '6 DT',
       image: '/image/Fraise.png'
     },
     {
       name: 'Cocktail Exotique',
       subtitle: 'UN VOYAGE TROPICAL',
       description: 'Mangue, ananas, banane et kiwi.',
-      price: '12 DT',
+      price: '9 DT',
       image: '/image/Cocktail Exotique.png'
     },
     {
       name: 'Tutti Fruiti',
       subtitle: 'UN MÉLANGE DE FRUITS',
       description: 'Une explosion de saveurs fruitées.',
-      price: '12 DT',
+      price: '9 DT',
       image: '/image/Tutti Fruiti.png'
     },
     {
       name: 'La Vie en Rose',
       subtitle: 'DOUCEUR ET FRAÎCHEUR',
       description: 'Une création fruitée et délicatement colorée.',
-      price: '12 DT',
+      price: '9 DT',
       image: '/image/lavieenrose.png'
     }
   ];
@@ -87,45 +87,59 @@ export class App implements OnInit, OnDestroy {
       products: [
         {
           name: 'Citron',
-          price: '4,5 DT',
+          price: '3,500 DT',
           description: 'Une boisson citronnée et rafraîchissante.',
           tag: 'Frais',
           image: '/image/citron.png'
         },
         {
           name: 'Mojito traditionnel',
-          price: '7 DT',
+          price: '5 DT',
           description: 'Menthe et citron pour une fraîcheur intense.',
           tag: 'Populaire',
           image: '/image/Mojito traditionnel.png'
         },
         {
           name: 'Fraise',
-          price: '8 DT',
+          price: '6 DT',
           description: 'Une saveur fruitée et délicieusement colorée.',
           tag: 'Fruitée',
           image: '/image/Fraise.png'
         },
         {
           name: 'Kiwi Banane',
-          price: '12 DT',
+          price: '9 DT',
           description: 'Un mélange fruité aux saveurs généreuses.',
           tag: 'Gourmand',
           image: '/image/kiwibannane.png'
         },
         {
           name: 'Mangue',
-          price: '12 DT',
+          price: '9 DT',
           description: 'Une douceur tropicale pleine de caractère.',
           tag: 'Exotique',
           image: '/image/mangue.png'
         },
         {
           name: 'Ananas',
-          price: '12 DT',
+          price: '9 DT',
           description: 'Une saveur tropicale et ensoleillée.',
           tag: 'Tropical',
           image: '/image/anans.png'
+        },
+        {
+          name: 'Pêche Banane',
+          price: '9 DT',
+          description: 'Un mélange doux et fruité de pêche et de banane.',
+          tag: 'Fruitée',
+          image: ''
+        },
+        {
+          name: 'Citronnade amande',
+          price: '5 DT',
+          description: 'Une citronnade fraîche et délicatement parfumée à l’amande.',
+          tag: 'Fraîche',
+          image: ''
         }
       ]
     },
@@ -138,21 +152,21 @@ export class App implements OnInit, OnDestroy {
       products: [
         {
           name: 'Exotique',
-          price: '12 DT',
+          price: '9 DT',
           description: 'Mangue, ananas, banane et kiwi.',
           tag: 'Exotique',
           image: '/image/Cocktail Exotique.png'
         },
         {
           name: 'Tutti Fruiti',
-          price: '12 DT',
+          price: '9 DT',
           description: 'Ananas, fraise, mangue et kiwi.',
           tag: 'Coloré',
           image: '/image/Tutti Fruiti.png'
         },
         {
           name: 'La Vie en Rose',
-          price: '12 DT',
+          price: '9 DT',
           description: 'Une création fruitée de la maison JUSITA.',
           tag: 'Signature',
           image: '/image/lavieenrose.png'
@@ -274,7 +288,7 @@ export class App implements OnInit, OnDestroy {
     const message =
       `Bonjour JUSITA ! Je souhaite commander : ${productName}. Prix : ${price}. Merci !`;
 
- return `https://wa.me/21624010202?text=${encodeURIComponent(message)}`;
+    return `https://wa.me/21624010202?text=${encodeURIComponent(message)}`;
   }
 
   ngOnInit(): void {
