@@ -39,43 +39,52 @@ export class App implements OnInit, OnDestroy {
 
   protected activeBanner = signal(0);
 
-  protected banners = [
-    {
-      name: 'Citron',
-      subtitle: 'LA FRAÎCHEUR À CHAQUE GORGÉE',
-      description: 'Un jus citronné, frais et plein de vitalité.',
-      price: '3,5 DT',
-      image: '/image/citron.png'
-    },
-    {
-      name: 'Fraise',
-      subtitle: 'UNE EXPLOSION DE SAVEURS',
-      description: 'La douceur et la gourmandise de la fraise.',
-      price: '6 DT',
-      image: '/image/Fraise.png'
-    },
-    {
-      name: 'Cocktail Exotique',
-      subtitle: 'UN VOYAGE TROPICAL',
-      description: 'Mangue, ananas, banane et kiwi.',
-      price: '9 DT',
-      image: '/image/Cocktail Exotique.png'
-    },
-    {
-      name: 'Tutti Fruiti',
-      subtitle: 'UN MÉLANGE DE FRUITS',
-      description: 'Une explosion de saveurs fruitées.',
-      price: '9 DT',
-      image: '/image/Tutti Fruiti.png'
-    },
-    {
-      name: 'La Vie en Rose',
-      subtitle: 'DOUCEUR ET FRAÎCHEUR',
-      description: 'Une création fruitée et délicatement colorée.',
-      price: '9 DT',
-      image: '/image/lavieenrose.png'
-    }
-  ];
+  
+protected banners = [
+  {
+    name: 'Pack Réveillon',
+    subtitle: 'FRAÎCHEUR ET SAVEURS POUR VOS FÊTES',
+    description: '4 bouteilles : Citron, Fraise, Kiwi Banane et Ananas.',
+    price: '25 DT',
+    image: '/image/pack-reveillon-25dt.png'
+  },
+  {
+    name: 'Citron',
+    subtitle: 'LA FRAÎCHEUR À CHAQUE GORGÉE',
+    description: 'Un jus citronné, frais et plein de vitalité.',
+    price: '3,5 DT',
+    image: '/image/citron.png'
+  },
+  {
+    name: 'Fraise',
+    subtitle: 'UNE EXPLOSION DE SAVEURS',
+    description: 'La douceur et la gourmandise de la fraise.',
+    price: '6 DT',
+    image: '/image/Fraise.png'
+  },
+  {
+    name: 'Cocktail Exotique',
+    subtitle: 'UN VOYAGE TROPICAL',
+    description: 'Mangue, ananas, banane et kiwi.',
+    price: '9 DT',
+    image: '/image/Cocktail Exotique.png'
+  },
+  {
+    name: 'Tutti Fruiti',
+    subtitle: 'UN MÉLANGE DE FRUITS',
+    description: 'Une explosion de saveurs fruitées.',
+    price: '9 DT',
+    image: '/image/Tutti Fruiti.png'
+  },
+  {
+    name: 'La Vie en Rose',
+    subtitle: 'DOUCEUR ET FRAÎCHEUR',
+    description: 'Une création fruitée et délicatement colorée.',
+    price: '9 DT',
+    image: '/image/lavieenrose.png'
+  }
+];
+
 
   protected categories: Category[] = [
 
