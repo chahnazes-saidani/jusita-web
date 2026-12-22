@@ -1,18 +1,21 @@
 
 <main>
 
-  <!-- ACCUEIL ET SLIDER -->
+  <!-- ==========================================
+       ACCUEIL — SLIDER JUSITA
+  =========================================== -->
   <section class="jusita-slider" id="accueil">
 
-    <div class="slider-navbar">
+    <!-- NAVIGATION -->
+    <header class="slider-navbar">
 
-      <a href="#accueil" class="slider-logo">
+      <a href="#accueil" class="slider-logo" aria-label="JUSITA Accueil">
         <img
           src="/image/logo-jusita-transparent.png"
           alt="JUSITA - Goût de la nature">
       </a>
 
-      <nav class="nav-links">
+      <nav class="nav-links" aria-label="Navigation principale">
         <a href="#accueil">Accueil</a>
         <a href="#apropos">À propos</a>
         <a href="#produits">Produits</a>
@@ -23,46 +26,50 @@
         Notre boutique ↗
       </a>
 
-    </div>
+    </header>
 
-    <!-- BANNIÈRES -->
+
+    <!-- ========================================
+         BANNIÈRES PROMOTIONNELLES
+    ========================================= -->
     @for (banner of banners; track banner.name; let i = $index) {
 
-      <div
+      <article
         class="slider-banner"
-        [class.active]="activeBanner() === i">
+        [class.active]="activeBanner() === i"
+        [attr.aria-hidden]="activeBanner() !== i">
 
-        <!-- IMAGE DE LA BANNIÈRE -->
+        <!-- IMAGE -->
         <div class="slider-background">
 
           <img
             [src]="banner.image"
             [alt]="banner.name"
             class="slider-banner-image"
-            [style.position]="'absolute'"
-            [style.right]="'0'"
-            [style.top]="'0'"
-            [style.width]="'60%'"
-            [style.height]="'100%'"
-            [style.object-fit]="'contain'"
-            [style.object-position]="'center'"
-            [style.z-index]="1">
+            [attr.fetchpriority]="i === 0 ? 'high' : 'auto'">
 
           <div class="slider-image-overlay"></div>
 
         </div>
 
-        <!-- TEXTE -->
+
+        <!-- CONTENU -->
         <div class="slider-content">
 
           <span class="slider-eyebrow">
             {{ banner.subtitle }}
           </span>
 
-          <h1>{{ banner.name }}</h1>
+          <h1>
+            {{ banner.name }}
+          </h1>
 
-          <p>{{ banner.description }}</p>
+          <p>
+            {{ banner.description }}
+          </p>
 
+
+          <!-- PRIX -->
           <div class="promo-price">
 
             <span class="promo-label">
@@ -83,6 +90,8 @@
 
           </div>
 
+
+          <!-- COMMANDER -->
           <a
             [href]="orderLink(banner.name, banner.price)"
             target="_blank"
@@ -95,6 +104,7 @@
 
         </div>
 
+
         <!-- NUMÉRO DE BANNIÈRE -->
         <div class="slider-product-number">
 
@@ -106,20 +116,27 @@
 
         </div>
 
-      </div>
+      </article>
 
     }
 
-    <!-- COMMANDES DU SLIDER -->
+
+    <!-- ========================================
+         COMMANDES DU SLIDER
+    ========================================= -->
     <div class="slider-controls">
 
       <button
         type="button"
         (click)="previousBanner()"
         aria-label="Bannière précédente">
+
         ←
+
       </button>
 
+
+      <!-- POINTS DE NAVIGATION -->
       <div class="slider-dots">
 
         @for (banner of banners; track banner.name; let i = $index) {
@@ -128,22 +145,28 @@
             type="button"
             [class.active]="activeBanner() === i"
             (click)="selectBanner(i)"
-            [attr.aria-label]="'Afficher ' + banner.name">
+            [attr.aria-label]="'Afficher la bannière ' + banner.name"
+            [attr.aria-current]="activeBanner() === i ? 'true' : null">
           </button>
 
         }
 
       </div>
 
+
       <button
         type="button"
         (click)="nextBanner()"
         aria-label="Bannière suivante">
+
         →
+
       </button>
 
     </div>
 
+
+    <!-- SIGNATURE -->
     <div class="slider-bottom-text">
       JUSITA — GOÛT DE LA NATURE
     </div>
@@ -151,16 +174,22 @@
   </section>
 
 
-  <!-- PRÉSENTATION -->
+
+  <!-- ==========================================
+       À PROPOS — PRÉSENTATION
+  =========================================== -->
   <section class="intro section" id="apropos">
 
     <div class="container intro-grid">
 
+
+      <!-- IMAGE -->
       <div class="intro-image">
 
         <img
           src="/image/orange.png"
-          alt="Boisson fruitée JUSITA">
+          alt="Boisson fruitée et rafraîchissante JUSITA"
+          loading="lazy">
 
         <div class="image-label">
           JUSITA<br>
@@ -169,6 +198,8 @@
 
       </div>
 
+
+      <!-- TEXTE -->
       <div class="intro-content">
 
         <span class="eyebrow green">
@@ -197,11 +228,16 @@
   </section>
 
 
-  <!-- CATALOGUE -->
+
+  <!-- ==========================================
+       NOS PRODUITS — CATALOGUE
+  =========================================== -->
   <section class="categories section" id="produits">
 
     <div class="container">
 
+
+      <!-- TITRE -->
       <div class="section-heading">
 
         <span class="eyebrow green">
@@ -219,34 +255,49 @@
 
       </div>
 
+
+      <!-- CATÉGORIES -->
       @for (category of categories; track category.number) {
 
-        <div class="product-category">
+        <section class="product-category">
 
+          <!-- TITRE CATÉGORIE -->
           <div class="product-category-title">
 
-            <span>{{ category.number }}</span>
+            <span>
+              {{ category.number }}
+            </span>
 
             <div>
-              <h3>{{ category.title }}</h3>
-              <p>{{ category.description }}</p>
+
+              <h3>
+                {{ category.title }}
+              </h3>
+
+              <p>
+                {{ category.description }}
+              </p>
+
             </div>
 
           </div>
 
+
+          <!-- PRODUITS -->
           <div class="product-grid">
 
             @for (product of category.products; track product.name) {
 
               <article class="product-card">
 
+                <!-- PHOTO -->
                 <div class="product-image">
 
                   @if (product.image) {
 
                     <img
                       [src]="product.image"
-                      [alt]="product.name"
+                      [alt]="product.name + ' - JUSITA'"
                       loading="lazy">
 
                   } @else {
@@ -254,8 +305,14 @@
                     <div class="image-placeholder">
 
                       <span>JUSITA</span>
-                      <strong>{{ product.name }}</strong>
-                      <small>Affiche bientôt disponible</small>
+
+                      <strong>
+                        {{ product.name }}
+                      </strong>
+
+                      <small>
+                        Affiche bientôt disponible
+                      </small>
 
                     </div>
 
@@ -267,19 +324,29 @@
 
                 </div>
 
+
+                <!-- INFORMATIONS -->
                 <div class="product-info">
 
                   <span class="product-number">
                     {{ category.collection }}
                   </span>
 
-                  <h3>{{ product.name }}</h3>
+                  <h3>
+                    {{ product.name }}
+                  </h3>
 
-                  <p>{{ product.description }}</p>
+                  <p>
+                    {{ product.description }}
+                  </p>
 
+
+                  <!-- PRIX ET COMMANDE -->
                   <div class="product-bottom">
 
-                    <strong>{{ product.price }}</strong>
+                    <strong>
+                      {{ product.price }}
+                    </strong>
 
                     <a
                       [href]="orderLink(product.name, product.price)"
@@ -300,9 +367,10 @@
 
           </div>
 
-        </div>
+        </section>
 
       }
+
 
       <p class="menu-note">
         Tous les prix sont indiqués en dinars tunisiens (DT).
@@ -313,7 +381,10 @@
   </section>
 
 
-  <!-- LIVRAISON -->
+
+  <!-- ==========================================
+       LIVRAISON
+  =========================================== -->
   <section class="delivery section" id="livraison">
 
     <div class="container delivery-content">
@@ -346,7 +417,8 @@
 
       </div>
 
-      <div class="delivery-icon">
+
+      <div class="delivery-icon" aria-hidden="true">
         🍹
       </div>
 
@@ -355,7 +427,10 @@
   </section>
 
 
-  <!-- CONTACT -->
+
+  <!-- ==========================================
+       CONTACT
+  =========================================== -->
   <section class="contact section" id="contact">
 
     <div class="container contact-box">
@@ -374,6 +449,8 @@
         et vos demandes de renseignements.
       </p>
 
+
+      <!-- INSTAGRAM -->
       <a
         class="btn btn-green"
         href="https://www.instagram.com/jusitatunisie/"
@@ -383,6 +460,7 @@
         Nous contacter sur Instagram ↗
 
       </a>
+
 
       <p class="contact-phone">
         Commandes et devis : 29 197 725
@@ -395,15 +473,18 @@
 </main>
 
 
-<!-- FOOTER -->
+
+<!-- ==========================================
+     FOOTER
+=========================================== -->
 <footer class="footer">
 
   <div class="container footer-content">
 
-    <a href="#accueil" class="brand">
+    <a href="#accueil" class="brand" aria-label="Retour à l'accueil JUSITA">
 
       <img
-        src="/image/logo-jusita.png"
+        src="/image/logo-jusita-transparent.png"
         alt="Logo JUSITA">
 
     </a>
