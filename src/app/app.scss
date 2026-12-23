@@ -1162,3 +1162,37 @@ body {
   max-width: 100%;
   overflow-x: hidden;
 }
+
+/* AJUSTEMENT FINAL MOBILE JUSITA */
+@media (max-width: 600px) {
+
+  .jusita-slider {
+    height: 760px !important;
+    min-height: 760px !important;
+  }
+
+  .slider-banner .slider-content {
+    padding-top: 85px;
+  }
+
+  .slider-content h1 {
+    font-size: 43px;
+  }
+
+  .slider-content p {
+    font-size: 13px;
+  }
+
+  .slider-content .promo-price {
+    min-height: 95px;
+    margin: 14px 0 10px !important;
+  }
+
+  .promo-number {
+    font-size: 44px;
+  }
+
+  .slider-banner .slider-order {
+    padding: 12px 18px;
+  }
+}
