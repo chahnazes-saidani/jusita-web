@@ -8,9 +8,8 @@
     <header class="slider-navbar">
 
       <a href="#accueil" class="slider-logo" aria-label="JUSITA Accueil">
-        <img
-          src="/image/logo-jusita-transparent.png"
-          alt="JUSITA - Goût de la nature">
+        <img src="/image/logo-jusita-transparent.png"
+             alt="JUSITA - Goût de la nature">
       </a>
 
       <nav class="nav-links" aria-label="Navigation principale">
@@ -26,7 +25,7 @@
 
     </header>
 
-    <!-- BANNIÈRES PROMOTIONNELLES -->
+    <!-- 7 GRANDES BANNIÈRES -->
     @for (banner of banners; track banner.name; let i = $index) {
 
       <article
@@ -34,15 +33,19 @@
         [class.active]="activeBanner() === i"
         [attr.aria-hidden]="activeBanner() !== i">
 
+        <!-- IMAGE GRAND FORMAT PLEINE PAGE -->
         <div class="slider-background">
+
           <img
             [src]="banner.image"
             [alt]="banner.name"
             class="slider-banner-image">
 
           <div class="slider-image-overlay"></div>
+
         </div>
 
+        <!-- INFORMATIONS VISIBLES -->
         <div class="slider-content">
 
           <span class="slider-eyebrow">
@@ -53,18 +56,28 @@
 
           <p>{{ banner.description }}</p>
 
+          <!-- PRIX DANS LE CARRE ORANGE -->
           <div class="promo-price">
-            <span class="promo-label">OFFRE GOURMANDE</span>
+
+            <span class="promo-label">
+              OFFRE GOURMANDE
+            </span>
 
             <div class="promo-amount">
+
               <span class="promo-number">
                 {{ banner.price.split(' ')[0] }}
               </span>
 
-              <span class="promo-currency">DT</span>
+              <span class="promo-currency">
+                DT
+              </span>
+
             </div>
+
           </div>
 
+          <!-- BOUTON COMMANDER -->
           <a
             [href]="orderLink(banner.name, banner.price)"
             target="_blank"
@@ -77,19 +90,22 @@
 
         </div>
 
+        <!-- NUMÉRO -->
         <div class="slider-product-number">
+
           {{ (i + 1).toString().padStart(2, '0') }}
 
           <span>
             / {{ banners.length.toString().padStart(2, '0') }}
           </span>
+
         </div>
 
       </article>
 
     }
 
-    <!-- COMMANDES DU SLIDER -->
+    <!-- COMMANDES -->
     <div class="slider-controls">
 
       <button
@@ -178,7 +194,7 @@
   </section>
 
 
-  <!-- CATALOGUE DES PRODUITS -->
+  <!-- CATALOGUE -->
   <section class="categories section" id="produits">
 
     <div class="container">
@@ -210,11 +226,8 @@
             <span>{{ category.number }}</span>
 
             <div>
-
               <h3>{{ category.title }}</h3>
-
               <p>{{ category.description }}</p>
-
             </div>
 
           </div>
@@ -240,9 +253,7 @@
                     <div class="image-placeholder">
 
                       <span>JUSITA</span>
-
                       <strong>{{ product.name }}</strong>
-
                       <small>Affiche bientôt disponible</small>
 
                     </div>
@@ -273,9 +284,7 @@
                       [href]="orderLink(product.name, product.price)"
                       target="_blank"
                       rel="noopener noreferrer">
-
                       Commander ↗
-
                     </a>
 
                   </div>

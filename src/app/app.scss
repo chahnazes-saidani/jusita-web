@@ -1,3 +1,4 @@
+
 /* =========================================================
    JUSITA — DESIGN PREMIUM
    Bordeaux • Orange • Blanc
@@ -20,8 +21,13 @@
   color: var(--text);
 }
 
-* { box-sizing: border-box; }
-a { text-decoration: none; }
+* {
+  box-sizing: border-box;
+}
+
+a {
+  text-decoration: none;
+}
 
 button {
   font: inherit;
@@ -38,15 +44,19 @@ img {
   margin: 0 auto;
 }
 
-.section { padding: 100px 0; }
+.section {
+  padding: 100px 0;
+}
 
-/* ACCUEIL — SLIDER */
+/* =========================================================
+   ACCUEIL — SLIDER
+========================================================= */
 
 .jusita-slider {
   position: relative;
   width: 100%;
   height: 100vh;
-  min-height: 720px;
+  min-height: 760px;
   max-height: 1100px;
   overflow: hidden;
   background: var(--wine-dark);
@@ -89,7 +99,9 @@ img {
   transition: transform .3s ease;
 }
 
-.slider-logo:hover img { transform: scale(1.05); }
+.slider-logo:hover img {
+  transform: scale(1.05);
+}
 
 .nav-links {
   display: flex;
@@ -105,7 +117,9 @@ img {
   transition: color .3s ease;
 }
 
-.nav-links a:hover { color: var(--gold); }
+.nav-links a:hover {
+  color: var(--gold);
+}
 
 .slider-nav-button {
   display: inline-flex;
@@ -125,7 +139,9 @@ img {
   transform: translateY(-3px);
 }
 
-/* BANNIÈRES */
+/* =========================================================
+   LES 7 BANNIÈRES
+========================================================= */
 
 .slider-banner {
   position: absolute;
@@ -149,17 +165,12 @@ img {
   width: 100%;
   height: 100%;
   overflow: hidden;
-  background: radial-gradient(
-    ellipse at 75% 45%,
-    #84243f 0%,
-    #581027 48%,
-    #300011 100%
-  );
+  background: var(--wine-dark);
 }
 
-/* IMAGE PLEINE LARGEUR */
+/* IMAGE PLEIN ÉCRAN */
 
-.slider-banner-image {
+.slider-banner .slider-banner-image {
   position: absolute;
   inset: 0;
   z-index: 0;
@@ -174,89 +185,91 @@ img {
 }
 
 .slider-banner.active .slider-banner-image {
-  transform: scale(1.02);
+  transform: scale(1.025);
 }
 
-/* VOILE */
+/* VOILE BORDEAUX */
 
-.slider-image-overlay {
+.slider-banner .slider-image-overlay {
   position: absolute;
   inset: 0;
   z-index: 1;
   pointer-events: none;
   background: linear-gradient(
     90deg,
-    rgba(43,0,16,.92) 0%,
-    rgba(43,0,16,.76) 34%,
-    rgba(43,0,16,.24) 68%,
-    rgba(43,0,16,.08) 100%
+    rgba(48,0,17,.98) 0%,
+    rgba(48,0,17,.88) 30%,
+    rgba(48,0,17,.50) 53%,
+    rgba(48,0,17,.12) 100%
   );
 }
 
-/* TEXTE */
+/* CONTENU */
 
-.slider-content {
+.slider-banner .slider-content {
   position: relative;
-  z-index: 3;
+  z-index: 5;
+  display: block;
   width: 45%;
   max-width: 650px;
-  margin-left: 6%;
-  padding-top: 100px;
-  animation: jusitaFadeUp 1s ease both;
-}
-
-@keyframes jusitaFadeUp {
-  from {
-    opacity: 0;
-    transform: translateY(30px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  margin-left: 5%;
+  padding-top: 90px;
 }
 
 .slider-eyebrow {
   display: block;
-  margin-bottom: 20px;
+  margin-bottom: 18px;
   color: var(--gold);
   font-size: 14px;
   font-weight: 900;
-  letter-spacing: 5px;
+  letter-spacing: 4px;
 }
 
 .slider-content h1 {
-  margin: 0 0 22px;
+  margin: 0 0 20px;
   color: var(--white);
   font-family: Georgia, serif;
-  font-size: clamp(55px, 7vw, 105px);
+  font-size: clamp(48px, 6vw, 88px);
   font-weight: 900;
-  line-height: .98;
+  line-height: 1;
 }
 
 .slider-content p {
   max-width: 500px;
   margin: 0;
   color: var(--white);
-  font-size: 19px;
-  line-height: 1.7;
+  font-size: 18px;
+  line-height: 1.65;
 }
 
-/* PRIX */
+/* =========================================================
+   PRIX — ENCADRÉ ORANGE
+========================================================= */
 
-.promo-price {
-  display: flex;
+.slider-content .promo-price {
+  display: inline-flex;
   flex-direction: column;
   align-items: flex-start;
+  justify-content: center;
   width: fit-content;
-  margin: 28px 0 18px;
-  padding: 15px 27px 19px;
+  min-width: 235px;
+  min-height: 135px;
+  margin: 25px 0 18px;
+  padding: 15px 25px;
+  border: 2px solid rgba(255,255,255,.4);
+  border-radius: 20px;
+  background: linear-gradient(
+    135deg,
+    var(--gold) 0%,
+    var(--orange) 100%
+  );
+  box-shadow: 0 12px 30px rgba(244,123,32,.3);
+  transform: rotate(-2deg);
 }
 
-.promo-price:hover { transform: rotate(0) scale(1.04); }
-
 .promo-label {
-  margin-bottom: 5px;
+  display: block;
+  margin-bottom: 7px;
   color: var(--wine-dark);
   font-size: 11px;
   font-weight: 900;
@@ -266,46 +279,50 @@ img {
 .promo-amount {
   display: flex;
   align-items: baseline;
-  gap: 9px;
+  gap: 8px;
   color: var(--white);
 }
 
 .promo-number {
+  color: var(--white);
   font-family: Georgia, serif;
-  font-size: 70px;
+  font-size: 68px;
   font-weight: 900;
   line-height: 1;
 }
 
 .promo-currency {
-  font-size: 25px;
+  color: var(--white);
+  font-size: 24px;
   font-weight: 900;
 }
 
-/* BOUTON */
+/* BOUTON COMMANDER */
 
-.slider-order {
-  display: table;
+.slider-banner .slider-order {
+  display: inline-flex;
   clear: both;
-  margin-top: 12px;
-  padding: 17px 30px;
+  width: fit-content;
+  margin: 12px 0 0;
+  padding: 16px 28px;
   border-radius: 40px;
-  background: #fff;
-  color: #300011;
+  background: var(--white);
+  color: var(--wine-dark);
   font-size: 14px;
   font-weight: 900;
+  transition: background .3s ease, transform .3s ease;
 }
 
-.slider-order:hover {
+.slider-banner .slider-order:hover {
   background: var(--gold);
-  transform: translateY(-4px);
+  transform: translateY(-3px);
 }
 
 /* COMPTEUR */
 
 .slider-product-number {
   position: absolute;
-  z-index: 5;
+  z-index: 10;
   right: 7%;
   bottom: 110px;
   color: var(--white);
@@ -320,11 +337,11 @@ img {
   font-size: 18px;
 }
 
-/* COMMANDES */
+/* COMMANDES DU SLIDER */
 
 .slider-controls {
   position: absolute;
-  z-index: 10;
+  z-index: 20;
   right: 7%;
   bottom: 40px;
   display: flex;
@@ -371,7 +388,7 @@ img {
 
 .slider-bottom-text {
   position: absolute;
-  z-index: 5;
+  z-index: 10;
   bottom: 50px;
   left: 7%;
   color: rgba(255,255,255,.85);
@@ -380,9 +397,13 @@ img {
   letter-spacing: 4px;
 }
 
-/* PRÉSENTATION */
+/* =========================================================
+   PRÉSENTATION
+========================================================= */
 
-.intro { background: var(--cream); }
+.intro {
+  background: var(--cream);
+}
 
 .intro-grid {
   display: grid;
@@ -406,7 +427,9 @@ img {
   transition: transform .6s ease;
 }
 
-.intro-image:hover img { transform: scale(1.06); }
+.intro-image:hover img {
+  transform: scale(1.06);
+}
 
 .image-label {
   position: absolute;
@@ -431,7 +454,9 @@ img {
   letter-spacing: 3px;
 }
 
-.eyebrow.green { color: var(--wine); }
+.eyebrow.green {
+  color: var(--wine);
+}
 
 .intro-content h2,
 .section-heading h2,
@@ -462,11 +487,17 @@ img {
   transition: color .3s ease;
 }
 
-.text-link:hover { color: var(--orange); }
+.text-link:hover {
+  color: var(--orange);
+}
 
-/* CATALOGUE */
+/* =========================================================
+   CATALOGUE
+========================================================= */
 
-.categories { background: var(--white); }
+.categories {
+  background: var(--white);
+}
 
 .section-heading {
   max-width: 700px;
@@ -480,7 +511,9 @@ img {
   line-height: 1.7;
 }
 
-.product-category { margin-bottom: 80px; }
+.product-category {
+  margin-bottom: 80px;
+}
 
 .product-category-title {
   display: flex;
@@ -555,7 +588,9 @@ img {
   transition: transform .5s ease;
 }
 
-.product-card:hover .product-image img { transform: scale(1.03); }
+.product-card:hover .product-image img {
+  transform: scale(1.03);
+}
 
 .product-tag {
   position: absolute;
@@ -601,7 +636,9 @@ img {
   font-size: 12px;
 }
 
-.product-info { padding: 25px; }
+.product-info {
+  padding: 25px;
+}
 
 .product-number {
   color: var(--orange);
@@ -662,11 +699,17 @@ img {
   text-align: center;
 }
 
-/* LIVRAISON */
+/* =========================================================
+   LIVRAISON
+========================================================= */
 
 .delivery {
   overflow: hidden;
-  background: linear-gradient(120deg, var(--wine-dark), var(--wine));
+  background: linear-gradient(
+    120deg,
+    var(--wine-dark),
+    var(--wine)
+  );
   color: var(--white);
 }
 
@@ -685,7 +728,9 @@ img {
   line-height: 1.2;
 }
 
-.delivery h2 span { color: var(--gold); }
+.delivery h2 span {
+  color: var(--gold);
+}
 
 .delivery p {
   max-width: 550px;
@@ -731,9 +776,13 @@ img {
   transform: translateY(-3px);
 }
 
-/* CONTACT */
+/* =========================================================
+   CONTACT
+========================================================= */
 
-.contact { background: var(--cream); }
+.contact {
+  background: var(--cream);
+}
 
 .contact-box {
   max-width: 800px;
@@ -746,7 +795,9 @@ img {
   text-align: center;
 }
 
-.contact-box h2 { font-size: clamp(35px, 5vw, 50px); }
+.contact-box h2 {
+  font-size: clamp(35px, 5vw, 50px);
+}
 
 .contact-box p {
   max-width: 570px;
@@ -774,7 +825,9 @@ img {
   font-weight: 800;
 }
 
-/* FOOTER */
+/* =========================================================
+   FOOTER
+========================================================= */
 
 .footer {
   padding: 45px 0;
@@ -801,12 +854,15 @@ img {
   font-size: 13px;
 }
 
-/* TABLETTES */
+/* =========================================================
+   TABLETTES
+========================================================= */
 
 @media (max-width: 900px) {
+
   .jusita-slider {
-    height: 90vh;
-    min-height: 680px;
+    height: 850px;
+    min-height: 750px;
   }
 
   .slider-navbar {
@@ -821,27 +877,35 @@ img {
     height: 65px;
   }
 
-  .nav-links { gap: 16px; }
-  .nav-links a { font-size: 12px; }
-
-  .slider-banner-image {
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center;
+  .nav-links {
+    gap: 16px;
   }
 
-  .slider-content {
-    width: 45%;
-    margin-left: 5%;
+  .nav-links a {
+    font-size: 12px;
+  }
+
+  .slider-banner .slider-content {
+    width: 52%;
+    margin-left: 4%;
   }
 
   .slider-content h1 {
-    font-size: clamp(48px, 7vw, 75px);
+    font-size: clamp(44px, 7vw, 68px);
   }
 
-  .intro-grid { gap: 35px; }
+  .slider-banner .slider-image-overlay {
+    background: linear-gradient(
+      90deg,
+      rgba(48,0,17,.98) 0%,
+      rgba(48,0,17,.85) 42%,
+      rgba(48,0,17,.25) 100%
+    );
+  }
+
+  .intro-grid {
+    gap: 35px;
+  }
 
   .product-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -854,15 +918,19 @@ img {
   }
 }
 
-/* MOBILES */
+/* =========================================================
+   MOBILES
+========================================================= */
 
 @media (max-width: 600px) {
-  .section { padding: 65px 0; }
+
+  .section {
+    padding: 65px 0;
+  }
 
   .jusita-slider {
-    width: 100%;
-    height: 760px;
-    min-height: 760px;
+    height: 850px;
+    min-height: 850px;
     max-height: none;
   }
 
@@ -881,45 +949,42 @@ img {
     height: 50px;
   }
 
-  .nav-links { gap: 9px; }
+  .nav-links {
+    gap: 9px;
+  }
 
   .nav-links a {
     font-size: 10px;
     white-space: nowrap;
   }
 
-  .slider-nav-button { display: none; }
+  .slider-nav-button {
+    display: none;
+  }
 
-  .slider-banner { align-items: center; }
+  .slider-banner {
+    align-items: center;
+  }
 
-  /* IMAGE PLEINE LARGEUR SUR MOBILE */
-
-  .slider-banner-image {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    max-width: none;
+  .slider-banner .slider-banner-image {
     object-fit: cover;
     object-position: center;
   }
 
-  .slider-image-overlay {
+  .slider-banner .slider-image-overlay {
     background: linear-gradient(
-      90deg,
-      rgba(43,0,16,.94) 0%,
-      rgba(43,0,16,.78) 45%,
-      rgba(43,0,16,.30) 100%
+      180deg,
+      rgba(48,0,17,.96) 0%,
+      rgba(48,0,17,.82) 48%,
+      rgba(48,0,17,.22) 100%
     );
   }
 
-  .slider-content {
-    position: relative;
-    z-index: 3;
-    width: 88%;
+  .slider-banner .slider-content {
+    width: 90%;
     max-width: 430px;
     margin-left: 5%;
-    padding-top: 75px;
+    padding-top: 105px;
   }
 
   .slider-eyebrow {
@@ -939,9 +1004,11 @@ img {
     line-height: 1.55;
   }
 
-  .promo-price {
-    margin: 18px 0;
-    padding: 11px 19px 14px;
+  .slider-content .promo-price {
+    min-width: 185px;
+    min-height: 105px;
+    margin: 17px 0 12px;
+    padding: 10px 17px;
   }
 
   .promo-label {
@@ -949,308 +1016,16 @@ img {
     letter-spacing: 1px;
   }
 
-  .promo-number { font-size: 48px; }
-  .promo-currency { font-size: 20px; }
-
-  .slider-order {
-    padding: 13px 20px;
-    font-size: 12px;
-  }
-
-  .slider-product-number {
-    right: 5%;
-    bottom: 85px;
-    font-size: 32px;
-  }
-
-  .slider-product-number span { font-size: 13px; }
-
-  .slider-controls {
-    right: 5%;
-    bottom: 25px;
-    gap: 10px;
-  }
-
-  .slider-controls > button {
-    width: 38px;
-    height: 38px;
-    font-size: 17px;
-  }
-
-  .slider-dots { gap: 6px; }
-  .slider-dots button { width: 7px; height: 7px; }
-  .slider-dots button.active { width: 20px; }
-
-  .slider-bottom-text {
-    bottom: 38px;
-    left: 5%;
-    font-size: 8px;
-    letter-spacing: 1px;
-  }
-
-  .intro-grid {
-    grid-template-columns: 1fr;
-    gap: 35px;
-  }
-
-  .intro-image { height: 300px; }
-
-  .intro-content h2,
-  .section-heading h2 { font-size: 36px; }
-
-  .product-grid {
-    grid-template-columns: 1fr;
-    gap: 22px;
-  }
-
-  .product-image { aspect-ratio: 2 / 3; }
-  .product-category-title h3 { font-size: 23px; }
-
-  .delivery-content {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-
-  .delivery-icon { align-self: center; }
-  .contact-box { padding: 45px 20px; }
-
-  .footer-content {
-    flex-direction: column;
-    text-align: center;
-  }
-}
-
-/* PETITS MOBILES */
-
-@media (max-width: 380px) {
-  .slider-logo { width: 78px; }
-  .nav-links { gap: 6px; }
-  .nav-links a { font-size: 8px; }
-
-  .slider-content {
-    width: 90%;
-    margin-left: 5%;
-    padding-top: 65px;
-  }
-
-  .slider-content h1 { font-size: 38px; }
-  .slider-content p { font-size: 13px; }
-  .promo-number { font-size: 42px; }
-}
-
-/* EMPÊCHER LE DÉBORDEMENT HORIZONTAL */
-
-html,
-body {
-  max-width: 100%;
-  overflow-x: hidden;
-}
-
-
-/* ==========================================
-   JUSITA - BANNIÈRE XXL
-   Texte à gauche, produit géant à droite
-========================================== */
-
-.jusita-slider {
-  position: relative;
-  width: 100%;
-  height: 900px;
-  min-height: 800px;
-  max-height: 1100px;
-  overflow: hidden;
-  background: #300011;
-  color: #fff;
-}
-
-.slider-banner {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  opacity: 0;
-  visibility: hidden;
-  transition: opacity .7s ease, visibility .7s ease;
-}
-
-.slider-banner.active {
-  opacity: 1;
-  visibility: visible;
-  z-index: 2;
-}
-
-.slider-background {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  background: radial-gradient(
-    circle at 75% 45%,
-    #85233f,
-    #581027 50%,
-    #300011
-  );
-}
-
-.slider-banner-image {
-  position: absolute;
-  top: 12%;
-  right: 2%;
-  left: auto;
-  width: 62%;
-  height: 78%;
-  max-width: none;
-  object-fit: contain;
-  object-position: center;
-}
-
-.slider-image-overlay {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: linear-gradient(
-    90deg,
-    #300011 0%,
-    rgba(48, 0, 17, .96) 30%,
-    rgba(48, 0, 17, .55) 52%,
-    transparent 80%
-  );
-}
-
-.slider-content {
-  display: block;
-  position: relative;
-  z-index: 5;
-  width: 45%;
-  max-width: 650px;
-  margin-left: 5%;
-  padding-top: 100px;
-}
-
-.slider-eyebrow {
-  font-size: 15px;
-  letter-spacing: 4px;
-}
-
-.slider-content h1 {
-  margin: 15px 0 22px;
-  font-size: clamp(55px, 6vw, 95px);
-  line-height: 1;
-}
-
-.slider-content p {
-  max-width: 500px;
-  font-size: 19px;
-  line-height: 1.6;
-}
-
-.promo-price {
-  margin: 25px 0;
-  padding: 15px 27px 19px;
-}
-
-.promo-number {
-  font-size: 75px;
-}
-
-.slider-order {
-  display: inline-flex;
-  padding: 17px 30px;
-  border-radius: 40px;
-  background: #fff;
-  color: #300011;
-  font-weight: 900;
-}
-
-.slider-product-number {
-  z-index: 8;
-}
-
-.slider-controls {
-  z-index: 10;
-}
-
-.slider-bottom-text {
-  z-index: 8;
-}
-
-/* TABLETTES */
-@media (max-width: 900px) {
-  .jusita-slider {
-    height: 850px;
-    min-height: 750px;
-  }
-
-  .slider-banner-image {
-    width: 65%;
-    height: 65%;
-    top: 25%;
-    right: 0;
-  }
-
-  .slider-content {
-    width: 52%;
-    margin-left: 4%;
-  }
-
-  .slider-content h1 {
-    font-size: clamp(45px, 7vw, 70px);
-  }
-}
-
-/* TÉLÉPHONES */
-@media (max-width: 600px) {
-  .jusita-slider {
-    height: 850px;
-    min-height: 850px;
-  }
-
-  .slider-navbar {
-    top: 10px;
-    left: 3%;
-    right: 3%;
-  }
-
-  .slider-banner-image {
-    top: 42%;
-    right: 0;
-    width: 100%;
-    height: 53%;
-    object-fit: contain;
-  }
-
-  .slider-image-overlay {
-    background: linear-gradient(
-      180deg,
-      #300011 0%,
-      rgba(48, 0, 17, .95) 42%,
-      rgba(48, 0, 17, .2) 100%
-    );
-  }
-
-  .slider-content {
-    width: 90%;
-    margin-left: 5%;
-    padding-top: 110px;
-  }
-
-  .slider-content h1 {
-    font-size: clamp(42px, 10vw, 55px);
-  }
-
-  .slider-content p {
-    font-size: 14px;
-  }
-
-  .promo-price {
-    margin: 15px 0;
-    padding: 10px 18px;
-  }
-
   .promo-number {
     font-size: 48px;
   }
 
-  .slider-order {
+  .promo-currency {
+    font-size: 19px;
+  }
+
+  .slider-banner .slider-order {
+    margin-top: 10px;
     padding: 13px 20px;
     font-size: 12px;
   }
@@ -1261,268 +1036,129 @@ body {
     font-size: 30px;
   }
 
+  .slider-product-number span {
+    font-size: 13px;
+  }
+
   .slider-controls {
     right: 5%;
     bottom: 20px;
+    gap: 10px;
+  }
+
+  .slider-controls > button {
+    width: 38px;
+    height: 38px;
+    font-size: 17px;
+  }
+
+  .slider-dots {
+    gap: 6px;
+  }
+
+  .slider-dots button {
+    width: 7px;
+    height: 7px;
+  }
+
+  .slider-dots button.active {
+    width: 20px;
   }
 
   .slider-bottom-text {
     bottom: 30px;
     left: 5%;
     font-size: 8px;
+    letter-spacing: 1px;
+  }
+
+  .intro-grid {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+
+  .intro-image {
+    height: 300px;
+  }
+
+  .intro-content h2,
+  .section-heading h2 {
+    font-size: 36px;
+  }
+
+  .product-grid {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+
+  .product-image {
+    aspect-ratio: 2 / 3;
+  }
+
+  .product-category-title h3 {
+    font-size: 23px;
+  }
+
+  .delivery-content {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .delivery-icon {
+    align-self: center;
+  }
+
+  .contact-box {
+    padding: 45px 20px;
+  }
+
+  .footer-content {
+    flex-direction: column;
+    text-align: center;
   }
 }
 
-/* PRIX JUSITA - ENCADRÉ ORANGE */
+/* =========================================================
+   PETITS MOBILES
+========================================================= */
 
-.promo-price {
-  display: inline-flex !important;
-  flex-direction: column !important;
-  align-items: flex-start !important;
-  justify-content: center !important;
-  width: fit-content !important;
-  min-width: 245px;
-  min-height: 145px;
-  margin: 28px 0 20px !important;
-  padding: 16px 28px !important;
-  border: 2px solid rgba(255,255,255,.45) !important;
-  border-radius: 22px !important;
-  background: linear-gradient(135deg, #ffbd35 0%, #f47b20 100%) !important;
-  box-shadow: 0 12px 30px rgba(244,123,32,.30) !important;
-  transform: rotate(-2deg);
-}
+@media (max-width: 380px) {
 
-.promo-label {
-  display: block !important;
-  margin-bottom: 8px !important;
-  color: #300011 !important;
-  font-size: 12px !important;
-  font-weight: 900 !important;
-  letter-spacing: 2px !important;
-}
-
-.promo-amount {
-  display: flex !important;
-  align-items: baseline !important;
-  gap: 8px !important;
-  color: white !important;
-}
-
-.promo-number {
-  color: white !important;
-  font-size: 72px !important;
-  font-weight: 900 !important;
-  line-height: 1 !important;
-}
-
-.promo-currency {
-  color: white !important;
-  font-size: 25px !important;
-  font-weight: 900 !important;
-}
-
-/* BOUTON COMMANDER SOUS LE PRIX */
-
-.slider-content .slider-order {
-  display: block !important;
-  width: fit-content !important;
-  margin-top: 22px !important;
-  margin-left: 0 !important;
-  clear: both;
-  padding: 17px 30px;
-  border-radius: 40px;
-  background: #fff;
-  color: #300011;
-  font-weight: 900;
-}
-
-/* JUSITA - IMAGE PUBLICITAIRE PLUS LARGE */
-
-.slider-banner-image {
-  position: absolute !important;
-  top: 5% !important;
-  right: 0 !important;
-  left: auto !important;
-  width: 85% !important;
-  height: 90% !important;
-  max-width: none !important;
-  object-fit: contain !important;
-  object-position: right center !important;
-}
-
-/* Garder le texte au premier plan */
-.slider-content {
-  position: relative !important;
-  z-index: 5 !important;
-  width: 43% !important;
-  margin-left: 4% !important;
-}
-
-/* Dégradé pour protéger la lisibilité du texte */
-.slider-image-overlay {
-  background: linear-gradient(
-    90deg,
-    #300011 0%,
-    rgba(48, 0, 17, .96) 25%,
-    rgba(48, 0, 17, .55) 45%,
-    transparent 70%
-  ) !important;
-}
-
-/* Téléphone */
-@media (max-width: 600px) {
-  .slider-banner-image {
-    top: 38% !important;
-    right: 0 !important;
-    width: 100% !important;
-    height: 60% !important;
-    object-fit: contain !important;
+  .slider-logo {
+    width: 78px;
   }
 
-  .slider-content {
-    width: 90% !important;
-    margin-left: 5% !important;
-  }
-}
-
-/* TOUTES LES PHOTOS DES 7 BANNIÈRES À GRANDE TAILLE */
-
-.slider-banner .slider-background {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-}
-
-.slider-banner .slider-banner-image {
-  position: absolute !important;
-  top: 0 !important;
-  right: 0 !important;
-  left: auto !important;
-  width: 72% !important;
-  height: 100% !important;
-  max-width: none !important;
-  object-fit: cover !important;
-  object-position: center !important;
-}
-
-/* Garder le texte visible à gauche */
-.slider-banner .slider-content {
-  position: relative;
-  z-index: 5;
-  width: 43%;
-  margin-left: 4%;
-}
-
-/* Protection du texte */
-.slider-banner .slider-image-overlay {
-  background: linear-gradient(
-    90deg,
-    #300011 0%,
-    rgba(48, 0, 17, .95) 25%,
-    rgba(48, 0, 17, .45) 48%,
-    transparent 70%
-  );
-}
-
-@media (max-width: 600px) {
-  .slider-banner .slider-banner-image {
-    top: 40% !important;
-    width: 100% !important;
-    height: 60% !important;
-    object-fit: contain !important;
-  }
-}
-
-/* JUSITA - PHOTO PLEIN ÉCRAN SUR LES 7 BANNIÈRES */
-
-.jusita-slider {
-  width: 100%;
-  height: 100vh;
-  min-height: 800px;
-  max-height: 1100px;
-  overflow: hidden;
-  background: #300011;
-}
-
-.slider-banner .slider-background {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 0;
-}
-
-.slider-banner .slider-banner-image {
-  position: absolute !important;
-  inset: 0 !important;
-  width: 100% !important;
-  height: 100% !important;
-  max-width: none !important;
-  object-fit: cover !important;
-  object-position: center !important;
-}
-
-/* Dégradé bordeaux derrière le texte */
-.slider-banner .slider-image-overlay {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  background: linear-gradient(
-    90deg,
-    rgba(48, 0, 17, .98) 0%,
-    rgba(48, 0, 17, .88) 30%,
-    rgba(48, 0, 17, .48) 52%,
-    rgba(48, 0, 17, .05) 100%
-  );
-}
-
-/* Texte, prix et bouton devant la photo */
-.slider-banner .slider-content {
-  position: relative;
-  z-index: 5;
-  width: 45%;
-  margin-left: 5%;
-}
-
-/* Navigation toujours visible */
-.slider-navbar {
-  z-index: 20;
-}
-
-.slider-controls {
-  z-index: 20;
-}
-
-.slider-product-number,
-.slider-bottom-text {
-  z-index: 10;
-}
-
-/* Téléphone */
-@media (max-width: 600px) {
-  .jusita-slider {
-    height: 850px;
-    min-height: 850px;
+  .nav-links {
+    gap: 6px;
   }
 
-  .slider-banner .slider-banner-image {
-    object-fit: cover !important;
-    object-position: center !important;
-  }
-
-  .slider-banner .slider-image-overlay {
-    background: linear-gradient(
-      180deg,
-      rgba(48, 0, 17, .96) 0%,
-      rgba(48, 0, 17, .78) 55%,
-      rgba(48, 0, 17, .15) 100%
-    );
+  .nav-links a {
+    font-size: 8px;
   }
 
   .slider-banner .slider-content {
     width: 90%;
     margin-left: 5%;
-    padding-top: 110px;
+    padding-top: 65px;
+  }
+
+  .slider-content h1 {
+    font-size: 38px;
+  }
+
+  .slider-content p {
+    font-size: 13px;
+  }
+
+  .promo-number {
+    font-size: 42px;
   }
 }
 
+/* EMPÊCHER LE DÉBORDEMENT HORIZONTAL */
+
+html,
+body {
+  max-width: 100%;
+  overflow-x: hidden;
+}
