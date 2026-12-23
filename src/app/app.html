@@ -1,9 +1,7 @@
 
 <main>
 
-  <!-- ==========================================
-       ACCUEIL — SLIDER JUSITA
-  =========================================== -->
+  <!-- ACCUEIL ET SLIDER -->
   <section class="jusita-slider" id="accueil">
 
     <!-- NAVIGATION -->
@@ -28,10 +26,7 @@
 
     </header>
 
-
-    <!-- ========================================
-         BANNIÈRES PROMOTIONNELLES
-    ========================================= -->
+    <!-- BANNIÈRES PROMOTIONNELLES -->
     @for (banner of banners; track banner.name; let i = $index) {
 
       <article
@@ -39,59 +34,37 @@
         [class.active]="activeBanner() === i"
         [attr.aria-hidden]="activeBanner() !== i">
 
-        <!-- IMAGE -->
         <div class="slider-background">
-
           <img
             [src]="banner.image"
             [alt]="banner.name"
-            class="slider-banner-image"
-            [attr.fetchpriority]="i === 0 ? 'high' : 'auto'">
+            class="slider-banner-image">
 
           <div class="slider-image-overlay"></div>
-
         </div>
 
-
-        <!-- CONTENU -->
         <div class="slider-content">
 
           <span class="slider-eyebrow">
             {{ banner.subtitle }}
           </span>
 
-          <h1>
-            {{ banner.name }}
-          </h1>
+          <h1>{{ banner.name }}</h1>
 
-          <p>
-            {{ banner.description }}
-          </p>
+          <p>{{ banner.description }}</p>
 
-
-          <!-- PRIX -->
           <div class="promo-price">
-
-            <span class="promo-label">
-              OFFRE GOURMANDE
-            </span>
+            <span class="promo-label">OFFRE GOURMANDE</span>
 
             <div class="promo-amount">
-
               <span class="promo-number">
                 {{ banner.price.split(' ')[0] }}
               </span>
 
-              <span class="promo-currency">
-                DT
-              </span>
-
+              <span class="promo-currency">DT</span>
             </div>
-
           </div>
 
-
-          <!-- COMMANDER -->
           <a
             [href]="orderLink(banner.name, banner.price)"
             target="_blank"
@@ -104,39 +77,28 @@
 
         </div>
 
-
-        <!-- NUMÉRO DE BANNIÈRE -->
         <div class="slider-product-number">
-
           {{ (i + 1).toString().padStart(2, '0') }}
 
           <span>
             / {{ banners.length.toString().padStart(2, '0') }}
           </span>
-
         </div>
 
       </article>
 
     }
 
-
-    <!-- ========================================
-         COMMANDES DU SLIDER
-    ========================================= -->
+    <!-- COMMANDES DU SLIDER -->
     <div class="slider-controls">
 
       <button
         type="button"
         (click)="previousBanner()"
         aria-label="Bannière précédente">
-
         ←
-
       </button>
 
-
-      <!-- POINTS DE NAVIGATION -->
       <div class="slider-dots">
 
         @for (banner of banners; track banner.name; let i = $index) {
@@ -153,20 +115,15 @@
 
       </div>
 
-
       <button
         type="button"
         (click)="nextBanner()"
         aria-label="Bannière suivante">
-
         →
-
       </button>
 
     </div>
 
-
-    <!-- SIGNATURE -->
     <div class="slider-bottom-text">
       JUSITA — GOÛT DE LA NATURE
     </div>
@@ -174,16 +131,11 @@
   </section>
 
 
-
-  <!-- ==========================================
-       À PROPOS — PRÉSENTATION
-  =========================================== -->
+  <!-- À PROPOS -->
   <section class="intro section" id="apropos">
 
     <div class="container intro-grid">
 
-
-      <!-- IMAGE -->
       <div class="intro-image">
 
         <img
@@ -198,8 +150,6 @@
 
       </div>
 
-
-      <!-- TEXTE -->
       <div class="intro-content">
 
         <span class="eyebrow green">
@@ -228,16 +178,11 @@
   </section>
 
 
-
-  <!-- ==========================================
-       NOS PRODUITS — CATALOGUE
-  =========================================== -->
+  <!-- CATALOGUE DES PRODUITS -->
   <section class="categories section" id="produits">
 
     <div class="container">
 
-
-      <!-- TITRE -->
       <div class="section-heading">
 
         <span class="eyebrow green">
@@ -255,33 +200,24 @@
 
       </div>
 
-
       <!-- CATÉGORIES -->
       @for (category of categories; track category.number) {
 
         <section class="product-category">
 
-          <!-- TITRE CATÉGORIE -->
           <div class="product-category-title">
 
-            <span>
-              {{ category.number }}
-            </span>
+            <span>{{ category.number }}</span>
 
             <div>
 
-              <h3>
-                {{ category.title }}
-              </h3>
+              <h3>{{ category.title }}</h3>
 
-              <p>
-                {{ category.description }}
-              </p>
+              <p>{{ category.description }}</p>
 
             </div>
 
           </div>
-
 
           <!-- PRODUITS -->
           <div class="product-grid">
@@ -290,7 +226,6 @@
 
               <article class="product-card">
 
-                <!-- PHOTO -->
                 <div class="product-image">
 
                   @if (product.image) {
@@ -306,13 +241,9 @@
 
                       <span>JUSITA</span>
 
-                      <strong>
-                        {{ product.name }}
-                      </strong>
+                      <strong>{{ product.name }}</strong>
 
-                      <small>
-                        Affiche bientôt disponible
-                      </small>
+                      <small>Affiche bientôt disponible</small>
 
                     </div>
 
@@ -324,29 +255,19 @@
 
                 </div>
 
-
-                <!-- INFORMATIONS -->
                 <div class="product-info">
 
                   <span class="product-number">
                     {{ category.collection }}
                   </span>
 
-                  <h3>
-                    {{ product.name }}
-                  </h3>
+                  <h3>{{ product.name }}</h3>
 
-                  <p>
-                    {{ product.description }}
-                  </p>
+                  <p>{{ product.description }}</p>
 
-
-                  <!-- PRIX ET COMMANDE -->
                   <div class="product-bottom">
 
-                    <strong>
-                      {{ product.price }}
-                    </strong>
+                    <strong>{{ product.price }}</strong>
 
                     <a
                       [href]="orderLink(product.name, product.price)"
@@ -371,7 +292,6 @@
 
       }
 
-
       <p class="menu-note">
         Tous les prix sont indiqués en dinars tunisiens (DT).
       </p>
@@ -381,10 +301,7 @@
   </section>
 
 
-
-  <!-- ==========================================
-       LIVRAISON
-  =========================================== -->
+  <!-- LIVRAISON -->
   <section class="delivery section" id="livraison">
 
     <div class="container delivery-content">
@@ -417,7 +334,6 @@
 
       </div>
 
-
       <div class="delivery-icon" aria-hidden="true">
         🍹
       </div>
@@ -427,10 +343,7 @@
   </section>
 
 
-
-  <!-- ==========================================
-       CONTACT
-  =========================================== -->
+  <!-- CONTACT -->
   <section class="contact section" id="contact">
 
     <div class="container contact-box">
@@ -449,8 +362,6 @@
         et vos demandes de renseignements.
       </p>
 
-
-      <!-- INSTAGRAM -->
       <a
         class="btn btn-green"
         href="https://www.instagram.com/jusitatunisie/"
@@ -460,7 +371,6 @@
         Nous contacter sur Instagram ↗
 
       </a>
-
 
       <p class="contact-phone">
         Commandes et devis : 29 197 725
@@ -473,15 +383,15 @@
 </main>
 
 
-
-<!-- ==========================================
-     FOOTER
-=========================================== -->
+<!-- FOOTER -->
 <footer class="footer">
 
   <div class="container footer-content">
 
-    <a href="#accueil" class="brand" aria-label="Retour à l'accueil JUSITA">
+    <a
+      href="#accueil"
+      class="brand"
+      aria-label="Retour à l'accueil JUSITA">
 
       <img
         src="/image/logo-jusita-transparent.png"
@@ -489,13 +399,9 @@
 
     </a>
 
-    <p>
-      JUSITA – Goût de la nature
-    </p>
+    <p>JUSITA – Goût de la nature</p>
 
-    <p>
-      © 2026 JUSITA. Tous droits réservés.
-    </p>
+    <p>© 2026 JUSITA. Tous droits réservés.</p>
 
   </div>
 

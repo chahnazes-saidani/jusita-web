@@ -26,6 +26,14 @@ interface Category {
   products: Product[];
 }
 
+interface Banner {
+  name: string;
+  subtitle: string;
+  description: string;
+  price: string;
+  image: string;
+}
+
 @Component({
   selector: 'app-root',
   standalone: true,
@@ -39,61 +47,65 @@ export class App implements OnInit, OnDestroy {
 
   protected activeBanner = signal(0);
 
-  
+  // ==========================================
+  // BANNIÈRES PROMOTIONNELLES
+  // ==========================================
 
-protected banners = [
-  {
-    name: 'Pack Réveillon',
-    subtitle: 'FRAÎCHEUR ET SAVEURS POUR VOS FÊTES',
-    description: '4 bouteilles : Citron, Fraise, Kiwi Banane et Ananas.',
-    price: '25 DT',
-    image: '/image/pack-reveillon-25dt.png'
-  },
-  {
-    name: 'Pack Réveillon Premium',
-    subtitle: '5 SAVEURS POUR VOS FÊTES',
-    description: 'Fraise, Citron, Pêche Banane, Exotique et Tutti Fruiti.',
-    price: '35 DT',
-    image: '/image/pack-reveillon-35dt.png'
-  },
-  {
-    name: 'Citron',
-    subtitle: 'LA FRAÎCHEUR À CHAQUE GORGÉE',
-    description: 'Un jus citronné, frais et plein de vitalité.',
-    price: '3,500 DT',
-    image: '/image/citron.png'
-  },
-  {
-    name: 'Fraise',
-    subtitle: 'UNE EXPLOSION DE SAVEURS',
-    description: 'La douceur et la gourmandise de la fraise.',
-    price: '6 DT',
-    image: '/image/Fraise.png'
-  },
-  {
-    name: 'Cocktail Exotique',
-    subtitle: 'UN VOYAGE TROPICAL',
-    description: 'Mangue, ananas, banane et kiwi.',
-    price: '9 DT',
-    image: '/image/Cocktail Exotique.png'
-  },
-  {
-    name: 'Tutti Fruiti',
-    subtitle: 'UN MÉLANGE DE FRUITS',
-    description: 'Une explosion de saveurs fruitées.',
-    price: '9 DT',
-    image: '/image/Tutti Fruiti.png'
-  },
-  {
-    name: 'La Vie en Rose',
-    subtitle: 'DOUCEUR ET FRAÎCHEUR',
-    description: 'Une création fruitée et délicatement colorée.',
-    price: '9 DT',
-    image: '/image/lavieenrose.png'
-  }
-];
+  protected banners: Banner[] = [
+    {
+      name: 'Pack Réveillon',
+      subtitle: 'FRAÎCHEUR ET SAVEURS POUR VOS FÊTES',
+      description: '4 bouteilles : Citron, Fraise, Kiwi Banane et Ananas.',
+      price: '25 DT',
+      image: '/image/pack-reveillon-25dt.png'
+    },
+    {
+      name: 'Pack Réveillon Premium',
+      subtitle: '5 SAVEURS POUR VOS FÊTES',
+      description: 'Fraise, Citron, Pêche Banane, Exotique et Tutti Fruiti.',
+      price: '35 DT',
+      image: '/image/pack-reveillon-35dt.png'
+    },
+    {
+      name: 'Citron',
+      subtitle: 'LA FRAÎCHEUR À CHAQUE GORGÉE',
+      description: 'Un jus citronné, frais et plein de vitalité.',
+      price: '3,5 DT',
+      image: '/image/citron.png'
+    },
+    {
+      name: 'Fraise',
+      subtitle: 'UNE EXPLOSION DE SAVEURS',
+      description: 'La douceur et la gourmandise de la fraise.',
+      price: '6 DT',
+      image: '/image/Fraise.png'
+    },
+    {
+      name: 'Cocktail Exotique',
+      subtitle: 'UN VOYAGE TROPICAL',
+      description: 'Mangue, ananas, banane et kiwi.',
+      price: '9 DT',
+      image: '/image/Cocktail Exotique.png'
+    },
+    {
+      name: 'Tutti Fruiti',
+      subtitle: 'UN MÉLANGE DE FRUITS',
+      description: 'Une explosion de saveurs fruitées.',
+      price: '9 DT',
+      image: '/image/Tutti Fruiti.png'
+    },
+    {
+      name: 'La Vie en Rose',
+      subtitle: 'DOUCEUR ET FRAÎCHEUR',
+      description: 'Une création fruitée et délicatement colorée.',
+      price: '9 DT',
+      image: '/image/lavieenrose.png'
+    }
+  ];
 
-
+  // ==========================================
+  // CATALOGUE DES PRODUITS
+  // ==========================================
 
   protected categories: Category[] = [
 
@@ -302,38 +314,89 @@ protected banners = [
     }
   ];
 
-  orderLink(productName: string, price: string): string {
+  // ==========================================
+  // COMMANDES WHATSAPP
+  // ==========================================
+
+  protected orderLink(productName: string, price: string): string {
+
     const message =
       `Bonjour JUSITA ! Je souhaite commander : ${productName}. Prix : ${price}. Merci !`;
 
     return `https://wa.me/21624010202?text=${encodeURIComponent(message)}`;
   }
 
+  // ==========================================
+  // DÉFILEMENT AUTOMATIQUE
+  // ==========================================
+
   ngOnInit(): void {
+
     if (isPlatformBrowser(this.platformId)) {
-      this.timer = setInterval(() => this.nextBanner(), 120000);
+      this.startBannerTimer();
     }
+
   }
 
-  nextBanner(): void {
-    this.activeBanner.update(
-      index => (index + 1) % this.banners.length
-    );
-  }
+  private startBannerTimer(): void {
 
-  previousBanner(): void {
-    this.activeBanner.update(
-      index => (index - 1 + this.banners.length) % this.banners.length
-    );
-  }
+    if (!isPlatformBrowser(this.platformId)) {
+      return;
+    }
 
-  selectBanner(index: number): void {
-    this.activeBanner.set(index);
-  }
-
-  ngOnDestroy(): void {
     if (this.timer) {
       clearInterval(this.timer);
     }
+
+    this.timer = setInterval(() => {
+      this.nextBanner();
+    }, 120000);
+
   }
+
+  // Bannière suivante
+  protected nextBanner(): void {
+
+    this.activeBanner.update(index =>
+      (index + 1) % this.banners.length
+    );
+
+  }
+
+  // Bannière précédente
+  protected previousBanner(): void {
+
+    this.activeBanner.update(index =>
+      (index - 1 + this.banners.length) % this.banners.length
+    );
+
+    this.startBannerTimer();
+
+  }
+
+  // Sélection d'une bannière
+  protected selectBanner(index: number): void {
+
+    if (index < 0 || index >= this.banners.length) {
+      return;
+    }
+
+    this.activeBanner.set(index);
+    this.startBannerTimer();
+
+  }
+
+  // ==========================================
+  // NETTOYAGE DU TIMER
+  // ==========================================
+
+  ngOnDestroy(): void {
+
+    if (this.timer) {
+      clearInterval(this.timer);
+      this.timer = undefined;
+    }
+
+  }
+
 }
